@@ -1,4 +1,4 @@
-# 🚁 DSA Drone Delivery System
+# DSA Drone Delivery System
 
 A **Java-based Drone Delivery System** project built to demonstrate **Data Structures and Algorithms** concepts through a real-world simulation.  
 This project models drone delivery routes, weather conditions, charging stations, and no-fly zones — all managed efficiently using advanced algorithmic logic.
