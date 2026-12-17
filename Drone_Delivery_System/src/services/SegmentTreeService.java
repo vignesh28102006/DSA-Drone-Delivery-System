@@ -6,16 +6,16 @@ import java.util.concurrent.ConcurrentHashMap;
 public class SegmentTreeService {
     private final int XMIN, XMAX, YMIN, YMAX, ZMIN, ZMAX;
 
-   
+
     private final Map<String, Set<String>> RES = new ConcurrentHashMap<>();
 
-    
+
     private final Set<String> UNSAFE = Collections.synchronizedSet(new HashSet<>());
 
-    
+
     private final Set<String> NOFLY = Collections.synchronizedSet(new HashSet<>());
 
-    public SegmentTreeService(int XMIN, int XMAX, int YMIN, int YMAX, int ZMIN, int ZMAX) 
+    public SegmentTreeService(int XMIN, int XMAX, int YMIN, int YMAX, int ZMIN, int ZMAX)
     {
         this.XMIN = XMIN; this.XMAX = XMAX; this.YMIN = YMIN; this.YMAX = YMAX; this.ZMIN = ZMIN; this.ZMAX = ZMAX;
     }
@@ -30,7 +30,7 @@ public class SegmentTreeService {
         if (!IN_BOUNDS(X,Y,Z)) return false;
         String K = KEY(X,Y,Z);
         if (NOFLY.contains(K) || UNSAFE.contains(K)) return false;
-        Set<String> S = RES.computeIfAbsent(K, _ -> Collections.synchronizedSet(new HashSet<>()));
+        Set<String> S = RES.computeIfAbsent(K, ignored -> Collections.synchronizedSet(new HashSet<>()));
         S.add(DRONE_ID);
         return true;
     }
@@ -45,6 +45,7 @@ public class SegmentTreeService {
     }
 
     public synchronized boolean IS_CELL_FREE(int X, int Y, int Z) {
+        if (!IN_BOUNDS(X, Y, Z)) return false;
         String K = KEY(X,Y,Z);
         if (NOFLY.contains(K) || UNSAFE.contains(K)) return false;
         Set<String> S = RES.get(K);
@@ -61,7 +62,7 @@ public class SegmentTreeService {
         }
     }
 
-    public synchronized void MRNF(int X1, int X2, int Y1, int Y2, int Z1, int Z2) 
+    public synchronized void MRNF(int X1, int X2, int Y1, int Y2, int Z1, int Z2)
     {
         for (int X = Math.max(XMIN, X1); X <= Math.min(XMAX, X2); X++) {
             for (int Y = Math.max(YMIN, Y1); Y <= Math.min(YMAX, Y2); Y++) {
