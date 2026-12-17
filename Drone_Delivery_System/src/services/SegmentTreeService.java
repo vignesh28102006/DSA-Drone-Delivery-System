@@ -30,7 +30,7 @@ public class SegmentTreeService {
         if (!IN_BOUNDS(X,Y,Z)) return false;
         String K = KEY(X,Y,Z);
         if (NOFLY.contains(K) || UNSAFE.contains(K)) return false;
-        Set<String> S = RES.computeIfAbsent(K, _ -> Collections.synchronizedSet(new HashSet<>()));
+        Set<String> S = RES.computeIfAbsent(K, ignored -> Collections.synchronizedSet(new HashSet<>()));
         S.add(DRONE_ID);
         return true;
     }
@@ -45,6 +45,7 @@ public class SegmentTreeService {
     }
 
     public synchronized boolean IS_CELL_FREE(int X, int Y, int Z) {
+        if (!IN_BOUNDS(X, Y, Z)) return false;
         String K = KEY(X,Y,Z);
         if (NOFLY.contains(K) || UNSAFE.contains(K)) return false;
         Set<String> S = RES.get(K);
